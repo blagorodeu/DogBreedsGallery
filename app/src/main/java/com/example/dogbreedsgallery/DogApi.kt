@@ -24,9 +24,9 @@ interface DogApi {
 data class BreedDto(
     @Json(name = "id") val id: Int,
     @Json(name = "name") val name: String,
-    @Json(name = "temperament") val temperament: String,
+    @Json(name = "temperament") val temperament: String?,
     @Json(name = "origin") val origin: String?,
-    @Json(name = "life_span") val lifeSpan: String,
+    @Json(name = "life_span") val lifeSpan: String?,
     @Json(name = "description") val description: String?,
     @Json(name = "image") val image: ImageDto
 )

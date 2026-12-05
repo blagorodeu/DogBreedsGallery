@@ -45,6 +45,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.dogbreedsgallery.AppDependencies
 import com.example.dogbreedsgallery.BreedEntity
 import com.example.dogbreedsgallery.BreedUiState
 import com.example.dogbreedsgallery.BreedViewModel

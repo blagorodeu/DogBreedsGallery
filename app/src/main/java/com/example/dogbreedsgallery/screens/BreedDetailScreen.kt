@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.example.dogbreedsgallery.AppDependencies
 import com.example.dogbreedsgallery.BreedDetailUiState
 import com.example.dogbreedsgallery.BreedDetailViewModel
 

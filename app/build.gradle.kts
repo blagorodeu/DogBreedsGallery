@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp) // Активация ksp для Room
+    alias(libs.plugins.jetbrains.kotlin.serialization)
 }
 
 android {
@@ -79,4 +80,7 @@ dependencies {
     implementation(libs.coil.compose)
     // Корутины
     implementation(libs.kotlinx.coroutines.android)
+
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
 }
