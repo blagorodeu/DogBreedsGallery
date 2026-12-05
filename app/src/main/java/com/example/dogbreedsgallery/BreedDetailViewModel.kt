@@ -78,7 +78,10 @@ class BreedDetailViewModel(
         val current = _uiState.value as? BreedDetailUiState.Success ?: return
         viewModelScope.launch {
             repository.toggleFavorite(current.breed.id, current.breed.isFavorite)
-            // Room Flow сам обновит uiState через observeBreed()
+            val updated = repository.getBreedById(current.breed.id)
+            if (updated != null) {
+                _uiState.value = current.copy(breed = updated)
+            }
         }
     }
 
