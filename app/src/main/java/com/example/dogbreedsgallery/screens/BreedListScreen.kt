@@ -116,8 +116,8 @@ fun BreedListScreen(
             TopAppBar(
                 title = { Text("DogBreedsGallery") },
                 actions = {
-                    IconButton(onClick = onFavoritesClick) {
-                        Icon(Icons.Default.Favorite, contentDescription = "Избранное")
+                    Button(onClick = onFavoritesClick ) {
+                        Text("Избранное");
                     }
                 }
             )
@@ -132,7 +132,7 @@ fun BreedListScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 placeholder = { Text("Поиск по названию") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Поиск породы") },
                 singleLine = true
             )
 
