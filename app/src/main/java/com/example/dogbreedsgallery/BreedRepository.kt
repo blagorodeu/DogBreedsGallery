@@ -27,6 +27,10 @@ class RemoteDataSource(private val api: DogApi) {
             )
         }
     }
+
+    suspend fun fetchBreedImages(breedId: Int): List<String> {
+        return api.getBreedImages(breedId).map { it.url }
+    }
 }
 
 class LocalDataSource(private val dao: BreedDao) {
@@ -65,4 +69,8 @@ class BreedRepository (private val remote: RemoteDataSource, private val local: 
     suspend fun getBreedById(id: Int): BreedEntity? = local.getById(id)
 
     suspend fun hasLocalData(): Boolean = local.count() > 0
+
+    suspend fun getBreedImages(breedId: Int): List<String> = withContext(Dispatchers.IO) {
+        runCatching { remote.fetchBreedImages(breedId) }.getOrDefault(emptyList())
+    }
 }

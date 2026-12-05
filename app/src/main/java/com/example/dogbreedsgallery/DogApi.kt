@@ -13,6 +13,12 @@ interface DogApi {
         @Query("breed_ids") breedId: Int,
         @Query("limit") limit: Int = 1
     ): List<ImageDto>
+
+    @GET("images/search")
+    suspend fun getBreedImages(
+        @Query("breed_ids") breedId: Int,
+        @Query("limit") limit: Int = 20
+    ): List<ImageDto>
 }
 
 data class BreedDto(
