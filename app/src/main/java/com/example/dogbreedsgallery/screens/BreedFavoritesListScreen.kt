@@ -44,7 +44,52 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.dogbreedsgallery.AppDependencies
+import com.example.dogbreedsgallery.BreedEntity
 import com.example.dogbreedsgallery.BreedFavoritesViewModel
+
+@Composable
+fun FavoriteBreedCard(
+    breed: BreedEntity,
+    onClick: () -> Unit,
+    onRemoveFromFavorites: () -> Unit
+)
+{
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Row(
+            Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AsyncImage(
+                model = breed.imageUrl,
+                contentDescription = breed.name,
+                modifier = Modifier
+                    .size(80.dp)
+                    .clip(RoundedCornerShape(12.dp)),
+                contentScale = ContentScale.Crop,
+                placeholder = ColorPainter(MaterialTheme.colorScheme.surfaceVariant),
+                error = ColorPainter(MaterialTheme.colorScheme.errorContainer)
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(breed.name, style = MaterialTheme.typography.titleMedium)
+                val desc = breed.description
+                if (!desc.isNullOrBlank()) {
+                    Text(
+                        desc.take(60),
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2
+                    )
+                }
+            }
+            Button(onClick = {onRemoveFromFavorites()}) {Text("Удалить")}
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,41 +139,11 @@ fun BreedFavoritesListScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(favorites, key = { it.id }) { breed ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onBreedClick(breed.id) },
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                    ) {
-                        Row(
-                            Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            AsyncImage(
-                                model = breed.imageUrl,
-                                contentDescription = breed.name,
-                                modifier = Modifier
-                                    .size(80.dp)
-                                    .clip(RoundedCornerShape(12.dp)),
-                                contentScale = ContentScale.Crop,
-                                placeholder = ColorPainter(MaterialTheme.colorScheme.surfaceVariant),
-                                error = ColorPainter(MaterialTheme.colorScheme.errorContainer)
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(breed.name, style = MaterialTheme.typography.titleMedium)
-                                val desc = breed.description
-                                if (!desc.isNullOrBlank()) {
-                                    Text(
-                                        desc.take(60),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 2
-                                    )
-                                }
-                            }
-                            Button(onClick = {viewModel.removeFromFavorites(breed)}) {Text("Удалить")}
-                        }
-                    }
+                    FavoriteBreedCard(
+                        breed = breed,
+                        onClick = { onBreedClick(breed.id) },
+                        onRemoveFromFavorites = { viewModel.removeFromFavorites(breed) }
+                    )
                 }
             }
         }
