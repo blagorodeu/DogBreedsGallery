@@ -76,20 +76,20 @@ fun BreedCard(
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(breed.name, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    breed.temperament.take(60),
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 2
-                )
+                val desc = breed.description
+                if (!desc.isNullOrBlank()) {
+                    Text(
+                        desc.take(60),
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2
+                    )
+                }
             }
-            IconButton(onClick = onFavoriteToggle) {
-                Icon(
-                    imageVector = if (breed.isFavorite) Icons.Filled.Favorite
-                    else Icons.Outlined.FavoriteBorder,
-                    contentDescription = "Избранное",
-                    tint = if (breed.isFavorite) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurface
-                )
+            Button(onClick = { onFavoriteToggle() }) {
+                if (breed.isFavorite)
+                    Text("Удалить")
+                else
+                    Text("Добавить")
             }
         }
     }
@@ -114,7 +114,7 @@ fun BreedListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Породы собак") },
+                title = { Text("DogBreedsGallery") },
                 actions = {
                     IconButton(onClick = onFavoritesClick) {
                         Icon(Icons.Default.Favorite, contentDescription = "Избранное")
@@ -136,13 +136,14 @@ fun BreedListScreen(
                 singleLine = true
             )
 
-            // Аналог switch
+            // when - аналог switch
             when (val state = uiState) {
                 is BreedUiState.Loading -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
                 }
+
                 is BreedUiState.Error -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -154,6 +155,7 @@ fun BreedListScreen(
                         }
                     }
                 }
+
                 is BreedUiState.Success -> {
                     if (filteredBreeds.isEmpty() && searchQuery.isNotBlank()) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -181,6 +183,7 @@ fun BreedListScreen(
                         }
                     }
                 }
+
                 else -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text("Нет данных")

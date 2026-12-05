@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
@@ -62,7 +63,7 @@ fun BreedDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Детали породы") },
+                title = { Text("Подробности") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
@@ -170,46 +171,48 @@ private fun BreedDetailContent(
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.weight(1f)
                 )
-                FilledIconButton(onClick = onFavoriteToggle) {
-                    Icon(
-                        imageVector = if (breed.isFavorite) Icons.Filled.Favorite
-                        else Icons.Outlined.FavoriteBorder,
-                        contentDescription = if (breed.isFavorite) "Убрать из избранного"
-                        else "В избранное",
-                        tint = if (breed.isFavorite) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurface
-                    )
+                Button(onClick = { onFavoriteToggle() }) {
+                    if (breed.isFavorite)
+                        Text("Удалить")
+                    else
+                        Text("Добавить")
                 }
             }
 
             Spacer(Modifier.height(12.dp))
 
-            breed.origin?.let { origin ->
-                InfoRow(label = "Происхождение", value = origin)
+            val origin = breed.origin
+            if (origin != null) {
+                Text(
+                    text = "Происхождение: ",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(text = origin, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(4.dp))
             }
-            InfoRow(label = "Продолжительность жизни", value = breed.lifeSpan)
+            Text(
+                text = "Продолжительность жизни: ",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(text = breed.lifeSpan, style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(4.dp))
             if (breed.temperament.isNotBlank()) {
-                InfoRow(label = "Темперамент", value = breed.temperament)
+                Text(
+                    text = "Темперамент: ",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(text = breed.temperament, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(4.dp))
             }
 
-            breed.description?.takeIf { it.isNotBlank() }?.let { desc ->
-                Spacer(Modifier.height(16.dp))
+            val desc = breed.description
+            if (!desc.isNullOrBlank()) {
                 Text("Описание", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(4.dp))
                 Text(desc, style = MaterialTheme.typography.bodyMedium)
             }
         }
-    }
-}
-
-@Composable
-private fun InfoRow(label: String, value: String) {
-    Row(Modifier.padding(vertical = 4.dp)) {
-        Text(
-            text = "$label: ",
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold
-        )
-        Text(text = value, style = MaterialTheme.typography.bodyMedium)
     }
 }
