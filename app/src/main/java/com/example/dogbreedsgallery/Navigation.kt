@@ -2,8 +2,10 @@ package com.example.dogbreedsgallery
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.dogbreedsgallery.screens.BreedDetailScreen
 import com.example.dogbreedsgallery.screens.BreedFavoritesListScreen
@@ -19,6 +21,10 @@ fun AppNavDisplay() {
     // Все последующие операции навигации (например, добавление или удаление элементов) выполняются через переменную backStack
     NavDisplay(
         backStack = backStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator() // ключевой декоратор
+        ),
         onBack = { backStack.removeLastOrNull() },
         entryProvider = { key ->
             when (key) {

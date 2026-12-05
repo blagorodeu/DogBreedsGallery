@@ -53,6 +53,7 @@ fun BreedDetailScreen(
     breedId: Int,
     onBack: () -> Unit,
     viewModel: BreedDetailViewModel = viewModel(
+        key = "breed_detail_$breedId",
         factory = BreedDetailViewModel.factory(AppDependencies.breedRepository, breedId)
     )
 ) {
